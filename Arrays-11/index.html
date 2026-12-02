@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bankist | Tahani's Account</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+   <div class="brand">
+  <img src="alrajhi-logo.png" alt="Al Rajhi Bank" width="38">
+  Bankist
+</div>
+    <button id="logout" class="quiet" hidden>Log out</button>
+  </header>
+
+  <main>
+    <!-- Login card -->
+    <section id="entry">
+      <div class="login-card">
+        <img src="alrajhi-logo.png" alt="Al Rajhi Bank" width="60">
+        <h1>Welcome back</h1>
+
+        <form id="login">
+          <label for="user">Username</label>
+          <input id="user" autocomplete="username" autocapitalize="none" required>
+
+          <label for="pin">PIN</label>
+          <input id="pin" type="password" inputmode="numeric"
+                 maxlength="4" autocomplete="current-password" required>
+
+          <p id="error" role="alert" hidden>Check your username and PIN.</p>
+          <button class="primary" type="submit">Log in</button>
+        </form>
+
+        <small>Demo login: ta · PIN: 1111</small>
+      </div>
+    </section>
+
+    <!-- Account dashboard -->
+    <section id="account" hidden>
+      <h1 id="greeting" tabindex="-1">Welcome back, Tahani</h1>
+
+      <div class="balance">
+        <span>Current balance</span>
+        <strong><span id="total"></span> <small>SAR</small></strong>
+        <time id="today"></time>
+      </div>
+
+      <div class="columns">
+        <section class="panel">
+          <div class="row">
+            <h2>Recent transactions</h2>
+            <button id="sort" class="quiet">Sort by amount</button>
+          </div>
+          <ol id="movements"></ol>
+        </section>
+
+        <section class="panel summary">
+          <h2>Account summary</h2>
+          <p>Total deposits <strong id="income"></strong></p>
+          <p>Total withdrawals <strong id="outgoing"></strong></p>
+        </section>
+      </div>
+
+      <section class="panel services">
+        <h2>Account services</h2>
+        <p>These services are preview-only in this demo.</p>
+        <button disabled>Transfer money</button>
+        <button disabled>Request a loan</button>
+        <button disabled>Close account</button>
+      </section>
+    </section>
+  </main>
+</body>
+</html>
